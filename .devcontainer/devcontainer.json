@@ -1,0 +1,26 @@
+{
+  "name": "Advent of Code 2026 (Kotlin)",
+  // Temurin JDK 25. Gradle 9.9.3 comes from the committed wrapper (./gradlew),
+  // so no extra tool installation is needed.
+  "image": "mcr.microsoft.com/devcontainers/java:25-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        // Official Kotlin language support by JetBrains (Kotlin LSP)
+        "JetBrains.kotlin-server",
+        // Microsoft Java/Gradle tooling: build files, project import, JUnit test runner
+        "vscjava.vscode-gradle",
+        "vscjava.vscode-java",
+        "vscjava.vscode-java-test",
+        "vscjava.vscode-java-dependency"
+      ]
+    }
+  },
+  // Warm the Gradle distribution and dependency caches on first open.
+  // Compiles only — does not run tests, so a red TDD test won't block container creation.
+  "postCreateCommand": "./gradlew --console=plain compileTestKotlin",
+  "remoteUser": "vscode"
+}

@@ -1,0 +1,31 @@
+# Gradle / build outputs
+.gradle/
+build/
+out/
+
+# Packaged jars — except the Gradle wrapper jar
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Kotlin / JVM artifacts
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code (extensions are declared in .devcontainer/devcontainer.json)
+.vscode/
+
+# DevContainer runtime artifacts
+.devcontainer/*.log
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Advent of Code puzzle inputs are personal to your account — keep them out of git.
+# Sample inputs under src/test/resources/samples/ stay committed.
+src/main/resources/inputs/*.txt
