@@ -11,7 +11,14 @@ import aoc.Day
 class Day01 : Day {
     override val number = 1
 
-    override fun part1(input: List<String>): Any = input.size
+    override fun part1(input: List<String>): Any =
+        input.map(String::toInt)
+            .groupingBy { it }
+            .eachCount()
+            .entries
+            .sortedByDescending { it.value }
+            .take(3)
+            .fold(1) { acc, (number, _) -> acc * number }
 
     override fun part2(input: List<String>): Any = input.sumOf { it.length }
 }
