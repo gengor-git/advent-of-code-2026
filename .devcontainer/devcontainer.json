@@ -15,8 +15,15 @@
         "vscjava.vscode-gradle",
         "vscjava.vscode-java",
         "vscjava.vscode-java-test",
-        "vscjava.vscode-java-dependency"
-      ]
+        "vscjava.vscode-java-dependency",
+        "mistralai.mistral-vibe-code"
+      ],
+      "settings": {
+        // Cap language-server heaps (default is 2 GB each). With the Kotlin LSP,
+        // jdt.ls, Gradle daemon and Kotlin daemon all running, 16 GB machines OOM.
+        "intellij.additionalJvmArgs": ["-Xmx1g"],
+        "java.jdt.ls.vmargs": "-Xmx1g"
+      }
     }
   },
   // Warm the Gradle distribution and dependency caches on first open.
