@@ -20,5 +20,12 @@ class Day01 : Day {
             .take(3)
             .fold(1) { acc, (number, _) -> acc * number }
 
-    override fun part2(input: List<String>): Any = input.sumOf { it.length }
+    override fun part2(input: List<String>): Any =
+        input.map(String::toInt)
+            .groupingBy { it }
+            .eachCount()
+            .entries
+            .sortedBy { it.value }
+            .take(3)
+            .fold(1) { acc, (number, _) -> acc * number }
 }

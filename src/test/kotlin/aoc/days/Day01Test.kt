@@ -20,6 +20,6 @@ class Day01Test {
 
     @Test
     fun `part 2 sample`() {
-        assertEquals(12, Day01().part2(sample))
+        assertEquals(193050, Day01().part2(sample))
     }
 }
